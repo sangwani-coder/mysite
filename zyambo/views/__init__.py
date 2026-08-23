@@ -17,3 +17,4 @@ from zyambo.views.zpi import *
 from zyambo.views.zep import *
 from zyambo.views.zms import *
 from zyambo.views.zse import *
+from zyambo.views.guides import *

@@ -33,6 +33,13 @@ body {
 .contact-email { display: inline-block; color: #ef8354; font-size: clamp(1.5rem, 4vw, 2.5rem); margin: 24px 0 8px; }
 .music-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
 .music-links a { color: #ef8354; }
+.quick-contact { text-align: center; margin: 18px 0; }
+.quick-contact a { display: inline-block; padding: 12px 18px; border: 1px solid #31c48d; border-radius: 999px; color: #8ff0c4; }
+.guide-list { max-width: 900px; margin: 28px auto; }
+.guide-list .service-card { min-height: auto; }
+.guide-content { max-width: 800px; margin: 0 auto; text-align: left; }
+.guide-content h2 { color: #ef8354; margin-top: 36px; }
+.guide-content p, .guide-content li { color: #c7c4d0; line-height: 1.7; }
 .heading {
     color: orange
 }

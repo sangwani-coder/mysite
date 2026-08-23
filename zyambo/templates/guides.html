@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Zambia Service Guides | Music, Investigations & Digital Payments{% endblock %}
+{% block description %}Practical answers about piano lessons, institutional music education, private investigations and digital payments for people and businesses in Zambia.{% endblock %}
+{% block keywords %}piano lessons Zambia guide, private investigator Zambia FAQ, digital payments Zambia, mobile money business Zambia{% endblock %}
+{% block content %}
+<div class="terminal service-page">
+    <p class="eyebrow">Learn · Decide · Start</p>
+    <h1>Useful answers for your next step.</h1>
+    <p class="lede">Short guides for people and organisations looking for music, investigations or digital-payment services in Zambia.</p>
+    <div class="guide-list service-grid">
+        <a class="service-card" href="{{ url_for('app_views.music_guide') }}"><h2>Music lessons &amp; education</h2><p>What to expect from piano tutoring and practical music programmes for schools, bands and churches.</p><span>Read the music guide →</span></a>
+        <a class="service-card" href="{{ url_for('app_views.investigations_guide') }}"><h2>Private investigations</h2><p>When to seek investigative support, what to prepare and how confidentiality works.</p><span>Read the investigations guide →</span></a>
+        <a class="service-card" href="{{ url_for('app_views.digital_payments_guide') }}"><h2>Digital payments in Zambia</h2><p>A plain-language starting point for businesses planning secure digital payment experiences.</p><span>Read the payments guide →</span></a>
+    </div>
+</div>
+{% endblock %}
