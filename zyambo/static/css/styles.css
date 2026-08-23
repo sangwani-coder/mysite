@@ -5,11 +5,34 @@ html {
 }
 
 body {
-    background-color: black;
+    background: #10131f;
     min-height: 100vh;
-    /* max-width: 400px; */
-
+    color: #f5f1e8;
+    font-family: Inter, system-ui, sans-serif;
 }
+.custom-section { max-width: 1120px; margin: 0 auto; }
+.terminal { padding: 48px 20px; }
+.hero { padding: 72px 20px 56px; text-align: left; }
+.hero h1, .service-page h1, .contact-panel h1 { max-width: 760px; font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: .98; color: #f5f1e8; }
+.lede { max-width: 650px; color: #c7c4d0; font-size: 1.2rem; line-height: 1.6; }
+.eyebrow, .card-kicker { color: #ef8354; text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 700; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn-primary { background: #ef8354; border-color: #ef8354; color: #10131f; }
+.service-grid, .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1080px; margin: 24px auto; }
+.service-card { display: block; padding: 24px; min-height: 170px; border: 1px solid #393b4c; border-radius: 18px; background: #191d2d; color: #f5f1e8; transition: transform .2s, border-color .2s; }
+.service-card:hover { transform: translateY(-4px); border-color: #ef8354; color: #f5f1e8; }
+.service-card h2 { margin-top: 12px; }
+.service-card p { color: #c7c4d0; line-height: 1.55; }
+.service-card span { color: #ef8354; display: block; margin-top: 18px; font-size: .9rem; }
+.about, .contact-panel { background: #191d2d; border: 1px solid #393b4c; border-radius: 22px; padding: 36px; }
+.profile-layout { display: grid; grid-template-columns: minmax(180px, 320px) 1fr; gap: 36px; align-items: center; }
+.profile-img { width: 100%; border: 0; border-radius: 18px; padding: 0; }
+.bio-desc { padding: 0; color: #c7c4d0; line-height: 1.65; }
+.service-page { max-width: 1000px; }
+.feature-card { max-width: 650px; }
+.contact-email { display: inline-block; color: #ef8354; font-size: clamp(1.5rem, 4vw, 2.5rem); margin: 24px 0 8px; }
+.music-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+.music-links a { color: #ef8354; }
 .heading {
     color: orange
 }
@@ -112,15 +135,6 @@ a {
 }
 
 
-.about {
-    background-color: black;
-    border: 5px solid gray;
-    padding: 10px;
-    font-size: medium;
-    text-align: left;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-
 .projects {
     background-color: black;
     border: 5px solid gray;
@@ -139,12 +153,6 @@ a {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-.terminal {
-    padding: 20px;
-    bottom: 30px;
-    color: #ddd;
-    text-align: center;
-}
 
 #hover {
     background-color: black;
@@ -185,6 +193,9 @@ nav {
 }
 
 @media screen and (max-width: 700px) {
+    .profile-layout { grid-template-columns: 1fr; }
+    .about, .contact-panel { padding: 24px; }
+    .hero { padding-top: 36px; }
     #bio {
         width: 300px;
     }

@@ -1,21 +1,24 @@
 {% extends 'base.html'%}
-{% block title%} {{title}} {%endblock%}
+{% block title %}Music Lessons & Performance in Zambia | Peter Zyambo{% endblock %}
+{% block description %}Piano tutoring and practical music education for schools, bands and churches in Zambia, plus piano, trumpet and guitar performance.{% endblock %}
+{% block keywords %}piano lessons Zambia, piano tutor Lusaka, music education schools Zambia, church music training, band music coaching{% endblock %}
 {% block content%}
 <div class="terminal">
-    <audio controls autoplay>
+    <div class="container service-page">
+    <p class="eyebrow">Music · Education · Performance</p>
+    <h1>Make music that moves people.</h1>
+    <p class="lede">Practical, expressive music learning for individuals and institutions across Zambia.</p>
+    <div class="service-grid">
+        <div class="service-card"><h2>Piano tutoring</h2><p>Beginner to advanced lessons, technique, repertoire and ABRSM preparation.</p><a href="mailto:zyambo@lipila.tech?subject=Piano%20tutoring">Book piano lessons →</a></div>
+        <div class="service-card"><h2>Music education</h2><p>Instrument-performance-focused theory for schools, bands and churches.</p><a href="mailto:zyambo@lipila.tech?subject=Institutional%20music%20education">Plan a programme →</a></div>
+        <div class="service-card"><h2>Performance</h2><p>Piano, trumpet and guitar for concerts, weddings, corporate and church events.</p><a href="mailto:zyambo@lipila.tech?subject=Music%20performance">Enquire about a performance →</a></div>
+    </div>
+    <audio controls>
     <source src="{{url_for('static', filename='/music/Beethoven.ogg')}}" type="audio/ogg">
     <source src="{{url_for('static', filename='/music/Beethoven.mp3')}}" type="audio/mpeg">
     </audio>
     <div class="container about">
-        <div class="row">
-            <div class="col-md-6">
-                <img src="{{url_for('static', filename='/img/piano.jpg')}}" class="profile-img"
-                    alt="zyambo img">
-            </div>
-            <h2 class="entr"> &#9745; Music Journey</h2>
-                <p class="bio-desc"> Music has been a lifelong passion of mine, and as a pianist, I have had the privilege of both performing and teaching. As a performer, I have played in various settings, from intimate recitals to larger concert venues, bringing emotion and artistry to every piece I play. As a piano teacher, I am dedicated to nurturing the next generation of musicians, helping students of all ages and skill levels discover their love for music and develop their technical and expressive abilities. Music, for me, is a universal language that connects people, and I am committed to sharing its beauty and power with others. </p>
-            </div>
-        </div>
+    <div class="music-links"><a href="https://www.scoreexchange.com/myaccount/profile/zyambo" target="_blank" rel="noopener">Score Exchange profile</a><a href="https://musescore.com/user/16914156" target="_blank" rel="noopener">MuseScore profile</a></div>
     </div>
 </div>
 {% endblock%}

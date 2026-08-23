@@ -1,38 +1,37 @@
 {% extends 'base.html'%}
-{% block title%} Zyambo Hobbies with Income {%endblock%}
+{% block title %}Services in Zambia | Peter Zyambo{% endblock %}
+{% block description %}Explore Peter Zyambo's services in Zambia: technology, piano tutoring, music education, martial arts and private investigations.{% endblock %}
 {% block content%}
 <div class="terminal">
     <div class="container freelancing-page">
-        <h1 class="heading">My Hobbies that earn income</h1>
+        <p class="eyebrow">Services</p>
+        <h1 class="heading">Ways we can work together</h1>
         <div class="row">
             <div class="col-md-4 text-wrap">
-                <h2 class="job-head">Piano Teaching</h2>
-                <h6>From beginners to advanced students:</h6>
+                <h2 class="job-head">Piano tutoring</h2>
+                <h6>Practical lessons for every level.</h6>
                 <ul>
                     <li>I teach classical piano to students from age 5</li>
-                    <li>Organize recitals for my students</li>
-                    <li>Prepare students for ABRSM Piano exams</li>
+                    <li>Technique, repertoire and ABRSM preparation</li>
+                    <li><a href="mailto:zyambo@lipila.tech?subject=Piano%20tutoring">Book a lesson →</a></li>
                 </ul>
             </div>
                         
             <div class="col-md-4 text-wrap">
-                <h2 class="job-head">Martial Arts</h2>
-                <h6>Discipline, focus, and self-defense skills for everyone. I offer:</h6>
+                <h2 class="job-head">Music education</h2>
+                <h6>For schools, bands and churches.</h6>
                 <ul>
-                    <li>I Practice Kung-fu, Kyokushin Karate and Kickboxing</li>
-                    <li>Martial arts training for both kids and adults</li>
-                    <li>Self-defense instruction for personal safety and empowerment</li>
+                    <li>Instrument-performance-focused theory</li>
+                    <li><a href="mailto:zyambo@lipila.tech?subject=Music%20education">Plan a programme →</a></li>
                 </ul>
             </div>
             <div class="col-md-4 text-wrap">
-                <h2 class="job-head">Music Performance</h2>
-                <h6>From stately halls to intimate gatherings, I bring the magic of music to every occasion. My
-                    experience includes:</h6>
+                <h2 class="job-head">Martial arts &amp; business</h2>
+                <h6>Discipline, innovation and practical leadership.</h6>
                 <ul>
-                    <li>My Major instruments are Piano, Trumpet and Guitar</li>
-                    <li>Performing at state and corporate functions</li>
-                    <li>Adding soulful melodies to weddings and special events</li>
-                    <li>Teaching private music lessons to nurture budding musicians</li>
+                    <li>3rd Dan Kyokushin · WKO Zambia contact</li>
+                    <li>Founder and CEO, Lipila Technologies Limited</li>
+                    <li><a href="{{url_for('app_views.contact')}}">Choose a service →</a></li>
                 </ul>
             </div>
         </div>
