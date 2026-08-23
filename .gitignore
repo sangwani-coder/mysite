@@ -5,3 +5,5 @@ mock/
 *.cpython*
 .venv
 .env
+venv
+.vscode
