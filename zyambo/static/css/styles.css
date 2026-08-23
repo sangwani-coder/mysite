@@ -246,19 +246,21 @@ nav {
 /* footer */
 .footer-section {
     text-align: right;
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-    top: 50px;
-    right: 30px;
+    max-width: 1120px;
+    margin: 28px auto 0;
+    padding: 0 30px 28px;
     font-size: small;
     color: gray;
+}
+.footer-section footer {
+    margin-bottom: 12px;
 }
 
 @media screen and (max-width: 700px) {
     .footer-section {
-        position: static;
         text-align: center;
+        padding-left: 20px;
+        padding-right: 20px;
     }
 }
 
