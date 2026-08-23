@@ -1,81 +1,89 @@
-# mysite  January 7 2025
-This is my latest portfolio website created with Flask 2.1.3 and hosted on PythonAnywhere.
+# mysite
 
-### Hosting
-- [PythonAnywhere](https://pythonanywhere.com)
+`mysite` is a small, responsive Flask profile-site starter with reusable Jinja templates, service pages, educational guides, contact actions, and an optional Flask-Admin data panel. It can be adapted into a personal site, portfolio, agency site, or service directory.
 
-### repository - mysite
-### working directory - zyambo
-### application entry point - app.py
+The project is free to fork, modify, and use for any purpose. Replace the sample copy, links, images, and contact details with your own content before publishing.
 
-# Main functions and routes
-### zyambo/app.py
-- def not_found(error): decorated function that handles 404 error.
-- def unauthorized(error): decorated function that handles 401 error.
+## Technology stack
 
-## Project layout
-| Directory and Path | Description |
-|---------------------------------------|-----------------|
-|zyambo/| package containing all the applications code and files |
-|zyambo/views/| a package containing app views|
-|zyambo/templates/| a directory containing HTML files|
-|zyambo/static/| a directory containing static file folders|
-|zyambo/static/css| a directory containing stylesheet(css) files|
-|zyambo/static/img| a directory containing images |
-|zyambo/static/js| a directory containing JavaScript files|
-|zyambo/tests| directory with test modules|
+- Python 3
+- Flask 3
+- Jinja2 templates
+- Flask-SQLAlchemy and SQLite
+- Flask-Admin
+- Bootstrap 4, custom CSS, and vanilla JavaScript
+- pytest for tests
 
-## Blueprints and views functions
-## Blueprint
-This organizes a group of related views and other code. Views are registered with this blue print rather than directly with an application.
+## Project structure
 
-### zyambo/views/__init__.py
-app_views = Blueprint("app_views", __name__, url_prefix="/")
-## views
-|module | description| 
-|---------------------|-----------------|
-| about.py |responds to 'GET' requests sent to the "zyambo/about" route |
-| contact.py |responds to 'GET, POST' requests sent to the "zyambo/contact" route |
-| index.py |responds to 'GET' requests sent to the home route|
-| project.py |responds to 'GET, POST' requests sent to the "zyambo/about" route |
+| Path | Purpose |
+| --- | --- |
+| `zyambo/app.py` | Flask application, database models, error handlers, and admin registration |
+| `zyambo/views/` | Blueprint route modules |
+| `zyambo/templates/` | Jinja page templates |
+| `zyambo/static/css/` | Site stylesheets |
+| `zyambo/static/js/` | Browser-side JavaScript |
+| `zyambo/static/img/` and `zyambo/static/music/` | Local media assets |
+| `tests/` | Route and application tests |
 
-## Running project on local machine
-clone this repo
+## Run locally
 
-$ git clone git@github.com:sangwani-coder/mysite.git
+```bash
+git clone https://github.com/sangwani-coder/mysite.git
+cd mysite
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python3 -m zyambo.app
+```
 
-$ cd mysite
+Open `http://localhost:5000/`. The application creates the SQLite database in the Flask instance directory on first start.
 
-## Install requirements
-$ pip3 install -r requirements.txt
+For development, run:
 
-## The Administrative console
-The shell can be used to interact with the database interactively.
-starting the shell..
+```bash
+pytest
+```
 
-$ python3 -m zyambo console.py
+## Public routes
 
-**Console commands**
-(sangwani) ? or help - lists the help information
-(sangwani) about - Displays the current about stored in the database.
-(sangwani) about <string:argument> adds a new about message to the database.
-(sangwani) project - add new project to database
-(sangwani) bio - add or display bio
+| Route | Purpose |
+| --- | --- |
+| `/` | Home page and service overview |
+| `/zyambo/about` | About page |
+| `/zyambo/portfolio` | Service overview |
+| `/zyambo/business` | Entrepreneurship and technology service |
+| `/zyambo/music` | Music tutoring, education, and performance |
+| `/zyambo/martial-arts` | Martial arts service |
+| `/zyambo/private-investigator` | PESA investigations service |
+| `/zyambo/guides` | Educational guide index |
+| `/zyambo/guides/music` | Music lessons and education guide |
+| `/zyambo/guides/investigations` | Private investigations guide |
+| `/zyambo/guides/digital-payments` | Digital payments guide |
+| `/zyambo/contact` | Contact options |
+| `/status` | Basic application health response |
 
+The old software-engineer URL redirects to About because software engineering is presented as part of the technology background rather than as a separate public page.
 
-#### Starting project on local host
-open zyambo/app.py and uncomment the following code:
+## Admin panel
 
- if __name__ == "__main__":
+Flask-Admin is registered in `zyambo/app.py` and is available at `/admin/` when the application is running. The current panel exposes these database models:
 
-     app.jinja_env.auto_reload = True
+| Model | Admin purpose |
+| --- | --- |
+| `User` | User records and relationships |
+| `Post` | Post title, body, date, and author |
+| `Project` | Project title, URLs, description, and date |
+| `MyContact` | Email and phone contact records |
 
-     app.config['TEMPLATES_AUTO_RELOAD'] = True
+These model views are connected to the application database through `db.session`. The current public profile and guide pages use maintained templates and do not automatically render database records, so update the corresponding templates when changing visible page copy. Add authentication before exposing `/admin/` on a public deployment.
 
-     app.run(debug=True, host='0.0.0.0')
+## Customising the project
 
-* then make sure you're inside the root of the project directory (mysite) and run:
+1. Update shared metadata, navigation, footer, and social links in `zyambo/templates/base.html`.
+2. Replace page copy and calls to action in the service and guide templates.
+3. Update the visual system in `zyambo/static/css/styles.css` and related stylesheets.
+4. Replace local images and audio in `zyambo/static/`.
+5. Update or extend route tests in `tests/`.
 
-    $ python3 -m zyambo.app
-
-Author: Peter S. Zyambo <Email: zyambo@lipila.tech>
+No command-line console application is included; administration is handled through Flask-Admin.
